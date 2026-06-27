@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dotelle — Minimalist Daily Wear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EEE6;
+    --cream-deep:#EAE2D4;
+    --line:#D8CDB8;
+    --ink:#2B2520;
+    --ink-soft:#5C5347;
+    --clay:#C98F77;
+    --clay-deep:#A86B53;
+    --sage:#A7AD8E;
+    --white:#FFFFFF;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+  /* visually-hidden util */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  :focus-visible{outline:2px solid var(--clay-deep);outline-offset:3px;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,238,230,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    max-width:1240px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .logo .dot{color:var(--clay-deep);}
+  .nav-links{display:flex;gap:36px;font-size:14px;letter-spacing:0.02em;}
+  .nav-links a{
+    position:relative;padding-bottom:4px;
+    transition:color .2s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--ink);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-icons{display:flex;align-items:center;gap:20px;}
+  .icon-btn{
+    width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:50%;position:relative;
+    transition:border-color .2s, background .2s;
+  }
+  .icon-btn:hover{border-color:var(--ink);background:var(--white);}
+  .cart-count{
+    position:absolute;top:-6px;right:-6px;
+    background:var(--clay-deep);color:var(--white);
+    font-size:10px;font-weight:600;
+    width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .menu-toggle{display:none;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    align-items:center;
+    gap:48px;
+  }
+  .hero-eyebrow{
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:22px;
+  }
+  .hero-eyebrow::before{
+    content:'';width:28px;height:1px;background:var(--clay-deep);
+  }
+  .hero h1{
+    font-size:clamp(42px,6vw,76px);
+    line-height:0.98;
+    margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--clay-deep);
+  }
+  .hero p{
+    font-size:17px;color:var(--ink-soft);max-width:420px;margin-bottom:34px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;
+    background:var(--ink);color:var(--cream);
+    font-size:13px;letter-spacing:0.06em;text-transform:uppercase;
+    border-radius:var(--radius);
+    transition:background .25s, transform .25s;
+  }
+  .btn:hover{background:var(--clay-deep);}
+  .btn-outline{
+    background:transparent;color:var(--ink);
+    border:1px solid var(--ink);
+  }
+  .btn-outline:hover{background:var(--ink);color:var(--cream);}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:3/4;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--cream-deep);
+  }
+  .hero-visual img{width:100%;height:100%;object-fit:cover;}
+  .hero-tag{
+    position:absolute;bottom:18px;left:18px;
+    background:rgba(243,238,230,0.95);
+    padding:10px 16px;
+    font-size:12px;letter-spacing:0.04em;
+    border-radius:var(--radius);
+    display:flex;align-items:center;gap:8px;
+  }
+  .hero-tag .swatch{width:10px;height:10px;border-radius:50%;background:var(--clay-deep);}
+
+  .marquee-strip{
+    margin-top:60px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll 28s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:18px;color:var(--ink-soft);
+    padding:0 32px;
+    display:inline-flex;align-items:center;gap:32px;
+  }
+  .marquee-track span::after{content:'·';color:var(--clay-deep);font-style:normal;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;}}
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:88px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:48px;flex-wrap:wrap;gap:20px;
+  }
+  .section-eyebrow{
+    font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--clay-deep);margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);}
+  .section-note{font-size:14px;color:var(--ink-soft);max-width:280px;}
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:18px;
+    margin-bottom:36px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--line);
+  }
+  .filter-group{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .filter-label{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .size-pill{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:500;
+    transition:all .2s;
+  }
+  .size-pill:hover{border-color:var(--ink);}
+  .size-pill.active{
+    background:var(--ink);color:var(--cream);border-color:var(--ink);
+  }
+  .cat-pill{
+    padding:9px 18px;border-radius:30px;
+    border:1px solid var(--line);
+    font-size:13px;
+    transition:all .2s;
+  }
+  .cat-pill:hover{border-color:var(--ink);}
+  .cat-pill.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+  .result-count{font-size:13px;color:var(--ink-soft);}
+
+  /* ===== PRODUCT GRID ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px 24px;
+  }
+  .card{
+    position:relative;
+    transition:transform .3s;
+  }
+  .card-img{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;border-radius:var(--radius);
+    background:var(--cream-deep);
+    margin-bottom:16px;
+  }
+  .card-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover .card-img img{transform:scale(1.06);}
+  .card-badge{
+    position:absolute;top:12px;left:12px;
+    background:var(--clay-deep);color:var(--white);
+    font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:5px 10px;border-radius:30px;
+  }
+  .card-wish{
+    position:absolute;top:10px;right:10px;
+    width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,0.85);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:translateY(-6px);
+    transition:opacity .25s, transform .25s;
+  }
+  .card:hover .card-wish{opacity:1;transform:translateY(0);}
+  .card-wish.active svg{fill:var(--clay-deep);stroke:var(--clay-deep);}
+  .card-sizes{
+    position:absolute;bottom:0;left:0;right:0;
+    display:flex;gap:6px;justify-content:center;
+    padding:12px;
+    background:linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .25s, transform .25s;
+  }
+  .card:hover .card-sizes{opacity:1;transform:translateY(0);}
+  .mini-size{
+    width:28px;height:28px;border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    font-size:11px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s,color .2s;
+  }
+  .mini-size:hover{background:var(--ink);color:var(--cream);}
+  .card-cat{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;}
+  .card-name{font-size:15px;font-weight:500;margin-bottom:6px;}
+  .card-price{display:flex;align-items:baseline;gap:8px;font-size:15px;}
+  .card-price .old{text-decoration:line-through;color:var(--ink-soft);font-size:13px;}
+  .card-colors{display:flex;gap:6px;margin-top:10px;}
+  .color-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,0.12);}
+
+  /* ===== LOOKBOOK / ABOUT ===== */
+  .lookbook{
+    background:var(--cream-deep);
+  }
+  .look-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;
+  }
+  .look-img{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;}
+  .look-img img{width:100%;height:100%;object-fit:cover;}
+  .look-copy .section-eyebrow{margin-bottom:14px;}
+  .look-copy h2{margin-bottom:22px;}
+  .look-copy p{color:var(--ink-soft);font-size:16px;margin-bottom:18px;max-width:460px;}
+  .check-list{margin-top:28px;display:flex;flex-direction:column;gap:14px;}
+  .check-item{display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--ink-soft);}
+  .check-item .num{
+    font-family:'Fraunces',serif;font-style:italic;color:var(--clay-deep);
+    font-size:15px;flex-shrink:0;
+  }
+
+  /* ===== FEATURES (fitur web) ===== */
+  .feat-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .feat-card{
+    background:var(--cream);
+    padding:40px 36px;
+  }
+  .feat-icon{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--cream-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .feat-card h3{font-size:19px;margin-bottom:10px;font-weight:500;}
+  .feat-card p{font-size:14px;color:var(--ink-soft);}
+
+  /* ===== NEWSLETTER / CTA ===== */
+  .cta-band{
+    background:var(--ink);color:var(--cream);
+    border-radius:var(--radius);
+    padding:64px 56px;
+    display:flex;justify-content:space-between;align-items:center;gap:32px;
+    flex-wrap:wrap;
+  }
+  .cta-band h2{color:var(--cream);font-size:clamp(26px,3.2vw,36px);max-width:480px;}
+  .cta-form{display:flex;gap:10px;flex-wrap:wrap;}
+  .cta-form input{
+    background:transparent;border:1px solid rgba(243,238,230,0.35);
+    padding:14px 18px;color:var(--cream);min-width:260px;
+    border-radius:var(--radius);font-size:14px;
+  }
+  .cta-form input::placeholder{color:rgba(243,238,230,0.55);}
+  .cta-form .btn{background:var(--clay-deep);color:var(--white);}
+  .cta-form .btn:hover{background:var(--clay);}
+
+  /* ===== FOOTER ===== */
+  footer{padding:72px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:48px;border-bottom:1px solid var(--line);
+  }
+  .footer-logo{font-size:24px;margin-bottom:14px;}
+  .footer-grid p{font-size:14px;color:var(--ink-soft);max-width:260px;}
+  .footer-col h4{
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:18px;font-weight:500;
+  }
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:14px;transition:color .2s;}
+  .footer-col a:hover{color:var(--clay-deep);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:28px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:12px;
+  }
+  .footer-social{display:flex;gap:14px;}
+  .footer-social a{
+    width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .2s;
+  }
+  .footer-social a:hover{border-color:var(--ink);}
+
+  /* ===== CART DRAWER ===== */
+  .drawer-overlay{
+    position:fixed;inset:0;background:rgba(43,37,32,0.4);
+    opacity:0;pointer-events:none;transition:opacity .3s;z-index:90;
+  }
+  .drawer-overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;
+    background:var(--cream);z-index:100;
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;
+    box-shadow:-12px 0 40px rgba(0,0,0,0.12);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 28px;border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{font-size:20px;}
+  .drawer-close{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .drawer-items{flex:1;overflow-y:auto;padding:20px 28px;}
+  .drawer-empty{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    height:100%;text-align:center;color:var(--ink-soft);gap:16px;padding:40px 20px;
+  }
+  .drawer-item{
+    display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .drawer-item img{width:76px;height:96px;object-fit:cover;border-radius:var(--radius);background:var(--cream-deep);}
+  .drawer-item-info{flex:1;display:flex;flex-direction:column;gap:4px;}
+  .drawer-item-name{font-size:14px;font-weight:500;}
+  .drawer-item-meta{font-size:12px;color:var(--ink-soft);}
+  .drawer-item-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
+  .qty-control{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:4px 10px;}
+  .qty-control button{font-size:14px;width:18px;}
+  .remove-btn{font-size:12px;color:var(--ink-soft);text-decoration:underline;}
+  .drawer-footer{padding:24px 28px;border-top:1px solid var(--line);}
+  .drawer-subtotal{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;}
+  .drawer-shipnote{font-size:12px;color:var(--ink-soft);margin-bottom:18px;}
+  .drawer-footer .btn{width:100%;justify-content:center;}
+
+  /* ===== TOAST ===== */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--cream);
+    padding:14px 24px;border-radius:30px;font-size:13px;
+    display:flex;align-items:center;gap:10px;
+    opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;
+    z-index:200;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ===== QUICK VIEW MODAL ===== */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(43,37,32,0.5);
+    opacity:0;pointer-events:none;transition:opacity .3s;z-index:110;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--cream);max-width:880px;width:100%;max-height:88vh;overflow-y:auto;
+    border-radius:var(--radius);
+    display:grid;grid-template-columns:1fr 1fr;
+    transform:scale(0.96);transition:transform .3s;
+  }
+  .modal-overlay.open .modal{transform:scale(1);}
+  .modal-img{aspect-ratio:3/4;overflow:hidden;background:var(--cream-deep);}
+  .modal-img img{width:100%;height:100%;object-fit:cover;}
+  .modal-body{padding:40px;position:relative;}
+  .modal-close{
+    position:absolute;top:20px;right:20px;
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal-cat{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:10px;}
+  .modal-body h3{font-size:28px;margin-bottom:12px;}
+  .modal-price{font-size:18px;margin-bottom:20px;}
+  .modal-desc{font-size:14px;color:var(--ink-soft);margin-bottom:26px;line-height:1.7;}
+  .modal-section-label{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;}
+  .modal-sizes{display:flex;gap:10px;margin-bottom:26px;}
+  .modal-colors{display:flex;gap:10px;margin-bottom:26px;}
+  .modal-color-dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;}
+  .modal-color-dot.active{border-color:var(--ink);}
+  .modal-actions{display:flex;gap:12px;}
+  .modal-actions .btn{flex:1;justify-content:center;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding-top:32px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .look-grid{grid-template-columns:1fr;}
+    .look-img{order:-1;}
+    .feat-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+    .modal{grid-template-columns:1fr;}
+    .modal-img{aspect-ratio:4/3;}
+  }
+  @media (max-width:680px){
+    .nav-links{display:none;}
+    .wrap{padding:0 20px;}
+    .grid{grid-template-columns:repeat(2,1fr);gap:18px 14px;}
+    .section{padding:60px 0;}
+    .cta-band{padding:40px 28px;flex-direction:column;align-items:flex-start;}
+    .cta-form{width:100%;}
+    .cta-form input{flex:1;min-width:0;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+    .drawer{width:100%;}
+    .filter-bar{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">dot<span class="dot">.</span>elle</a>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Tentang</a>
+      <a href="#new">New In</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Cari produk" id="searchBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Buka keranjang belanja" id="cartBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Koleksi Daily Wear</div>
+        <h1>Padu padan<br>tanpa <em>ribet,</em><br>setiap hari.</h1>
+        <p>Dotelle merangkai cardigan, jeans, tanktop, skort, dan tee dalam satu palet warna senada — supaya kamu nggak perlu pusing mix and match lagi.</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn">Belanja Sekarang</a>
+          <a href="#lookbook" class="btn btn-outline">Lihat Konsep</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/cardigan-group.jpg" alt="Empat model memakai button cardigan Dotelle warna ungu, biru muda, merah, dan stripe biru-putih">
+        <div class="hero-tag"><span class="swatch"></span> Button Cardigan — 4 Warna</div>
+      </div>
+    </div>
+
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span>Minimalist Daily Wear</span><span>Warna Senada</span><span>Checkout Sat-Set di HP</span><span>Free Ongkir 150K+</span>
+        <span>Minimalist Daily Wear</span><span>Warna Senada</span><span>Checkout Sat-Set di HP</span><span>Free Ongkir 150K+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP / KATALOG ===== -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Katalog</div>
+        <h2>Semua produk Dotelle</h2>
+      </div>
+      <p class="section-note">Filter berdasarkan kategori dan ukuran untuk menemukan padanan yang pas.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group" id="catFilters">
+        <span class="filter-label">Kategori</span>
+        <button class="cat-pill active" data-cat="all">Semua</button>
+        <button class="cat-pill" data-cat="cardigan">Cardigan</button>
+        <button class="cat-pill" data-cat="tanktop">Tanktop</button>
+        <button class="cat-pill" data-cat="skort">Skort</button>
+        <button class="cat-pill" data-cat="pants">Pants</button>
+        <button class="cat-pill" data-cat="shirt">Shirt</button>
+      </div>
+      <div class="filter-group" id="sizeFilters">
+        <span class="filter-label">Ukuran</span>
+        <button class="size-pill active" data-size="all">All</button>
+        <button class="size-pill" data-size="S">S</button>
+        <button class="size-pill" data-size="M">M</button>
+        <button class="size-pill" data-size="L">L</button>
+        <button class="size-pill" data-size="XL">XL</button>
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount">Menampilkan 8 produk</p>
+    <br>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===== LOOKBOOK / ABOUT ===== -->
+<section class="lookbook" id="lookbook">
+  <div class="wrap section">
+    <div class="look-grid">
+      <div class="look-img">
+        <img src="images/jeans-wide.jpg" alt="Model memakai baggy pants Angel wide leg denim, difoto dari pinggang ke bawah di depan toko bunga">
+      </div>
+      <div class="look-copy">
+        <div class="section-eyebrow">Konsep Kami</div>
+        <h2>Satu palet,<br>banyak gaya.</h2>
+        <p>Setiap koleksi Dotelle dirancang dari satu palet warna yang senada — cardigan, jeans, tanktop, skort, dan trousers bisa saling ditukar tanpa takut salah padu.</p>
+        <p>Konten mix and match kami menunjukkan bagaimana satu potong bisa dipakai untuk kuliah, kerja, sampai hangout — supaya kamu lebih yakin sebelum checkout.</p>
+        <div class="check-list">
+          <div class="check-item"><span class="num">i.</span> Riset tren tiap bulan supaya model tetap relevan dan diminati.</div>
+          <div class="check-item"><span class="num">ii.</span> Filter ukuran S–XL yang akurat di setiap produk.</div>
+          <div class="check-item"><span class="num">iii.</span> Checkout dirancang untuk dituntaskan dari HP dalam hitungan menit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section" id="new">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Fitur Web</div>
+        <h2>Belanja jadi lebih mudah</h2>
+      </div>
+      <p class="section-note">Dibangun sesuai kebutuhan belanja fashion sehari-hari, dari katalog sampai checkout.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A86B53" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+        <h3>Katalog Lengkap</h3>
+        <p>Semua kategori — cardigan, tanktop, skort, pants, dan shirt — tersusun rapi dengan foto produk dan video mix and match.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A86B53" stroke-width="1.8"><path d="M4 21v-7m0 0a4 4 0 014-4h8a4 4 0 014 4v7"/><circle cx="12" cy="6" r="3"/></svg></div>
+        <h3>Filter Ukuran S–XL</h3>
+        <p>Pilih ukuran lebih dulu, lihat hanya produk yang tersedia di ukuranmu. Nggak ada lagi salah pilih size.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A86B53" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="18" x2="15" y2="18"/></svg></div>
+        <h3>Checkout di HP</h3>
+        <p>Alur checkout 3 langkah — keranjang, alamat, bayar — yang dioptimasi penuh untuk dilakukan dari ponsel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA NEWSLETTER ===== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Jadi yang pertama tahu koleksi baru Dotelle.</h2>
+      <form class="cta-form" id="newsletterForm">
+        <label for="emailInput" class="sr-only">Alamat email</label>
+        <input type="email" id="emailInput" placeholder="Alamat email kamu" required>
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo logo">dot<span class="dot">.</span>elle</div>
+        <p>Minimalist daily wear untuk kamu yang ingin tampil padu tanpa ribet — dari rumah, kuliah, sampai hangout.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Belanja</h4>
+        <ul>
+          <li><a href="#shop">Semua Produk</a></li>
+          <li><a href="#shop">Cardigan</a></li>
+          <li><a href="#shop">Pants</a></li>
+          <li><a href="#shop">Tanktop</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#">Panduan Ukuran</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Pengembalian</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tentang</h4>
+        <ul>
+          <li><a href="#lookbook">Cerita Kami</a></li>
+          <li><a href="#contact">Kontak</a></li>
+          <li><a href="#">Karir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dotelle. Dibuat dengan bahan dan warna yang senada.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram Dotelle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="TikTok Dotelle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg></a>
+        <a href="#" aria-label="WhatsApp Dotelle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 11-4.4-7.45L21 3l-1.1 4.1A8.5 8.5 0 0121 11.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Keranjang belanja">
+  <div class="drawer-head">
+    <h3>Keranjang Kamu</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Tutup keranjang">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-footer" id="drawerFooter">
+    <div class="drawer-subtotal"><span>Subtotal</span><span id="subtotalAmount">Rp 0</span></div>
+    <p class="drawer-shipnote">Gratis ongkir untuk belanja di atas Rp 150.000.</p>
+    <button class="btn" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<!-- ===== QUICK VIEW MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">Ditambahkan ke keranjang</div>
+
+<script>
+/* ===================== DATA PRODUK ===================== */
+/* Sesuai catatan: Cardigan = Button Cardigan, Tanktop = Kuma Tanktop,
+   Skort = Folded Mini Skort, Pants = Baggy Pants Angel, Tshirt = Fitted Shirt */
+const PRODUCTS = [
+  {
+    id:'p1', name:'Button Cardigan', cat:'cardigan', catLabel:'Cardigan',
+    price:80000, img:'images/cardigan-group.jpg',
+    desc:'Cardigan rajut dengan kancing depan, potongan crop yang pas untuk dipadukan dengan tanktop atau kemeja. Tersedia 4 warna senada favorit musim ini.',
+    sizes:['S','M','L','XL'],
+    colors:[{hex:'#3B2E63',name:'Ungu Tua'},{hex:'#AFC9DD',name:'Biru Muda'},{hex:'#7E1F2B',name:'Merah Maroon'},{hex:'#3958A0',name:'Stripe Biru'}],
+    badge:'Best Seller'
+  },
+  {
+    id:'p2', name:'Kuma Tanktop — Pink', cat:'tanktop', catLabel:'Tanktop',
+    price:50000, img:'images/kuma-tanktop-pink.jpg',
+    desc:'Tanktop ribbed dengan tali tipis, bahan lembut menyerap keringat. Cocok dipakai sendiri atau jadi inner di balik cardigan.',
+    sizes:['S','M','L'],
+    colors:[{hex:'#EAC9CE','name':'Pink'},{hex:'#FFFFFF',name:'Putih'}],
+    badge:'New'
+  },
+  {
+    id:'p3', name:'Kuma Tanktop — White', cat:'tanktop', catLabel:'Tanktop',
+    price:50000, img:'images/kuma-tanktop-white.jpg',
+    desc:'Versi putih dari Kuma Tanktop, basic namun tetap rapi karena bahan ribbed yang jatuh mengikuti bentuk badan.',
+    sizes:['S','M','L','XL'],
+    colors:[{hex:'#FFFFFF',name:'Putih'},{hex:'#EAC9CE',name:'Pink'}],
+  },
+  {
+    id:'p4', name:'Baggy Pants Angel', cat:'pants', catLabel:'Pants',
+    price:125000, img:'images/baggy-pants-angel.jpg',
+    desc:'Celana wide leg dengan detail bordir sayap berhias kristal di belakang. Pinggang foldover yang nyaman dan fleksibel.',
+    sizes:['S','M','L','XL'],
+    colors:[{hex:'#E8DDA0',name:'Kuning Pastel'},{hex:'#1F2A4A',name:'Navy'},{hex:'#EBC4CE',name:'Pink'}],
+    badge:'Best Seller'
+  },
+  {
+    id:'p5', name:'Wide Leg Denim Jeans', cat:'pants', catLabel:'Pants',
+    price:135000, img:'images/jeans-wide.jpg',
+    desc:'Jeans high waist potongan wide leg dengan washed denim klasik, dipadukan mudah dengan tanktop atau fitted shirt.',
+    sizes:['M','L','XL'],
+    colors:[{hex:'#7C95B0',name:'Light Wash'}],
+    badge:'New'
+  },
+  {
+    id:'p6', name:'Fitted Shirt', cat:'shirt', catLabel:'Shirt',
+    price:95000, img:'images/fitted-shirt.jpg',
+    desc:'Kemeja pendek dengan kerah lebar dan kancing penuh, potongan fitted crop yang pas dipadukan dengan rok mini atau celana high waist.',
+    sizes:['S','M','L'],
+    colors:[{hex:'#FFFFFF',name:'Putih'}],
+  },
+  {
+    id:'p7', name:'Folded Mini Skort', cat:'skort', catLabel:'Skort',
+    price:69500, img:'images/fitted-shirt.jpg',
+    desc:'Rok mini dengan lapisan dalam celana pendek, bahan tidak tembus pandang dan elastis di pinggang — nyaman dipakai seharian.',
+    sizes:['S','M','L','XL'],
+    colors:[{hex:'#1B1B1B',name:'Hitam'}],
+  },
+  {
+    id:'p8', name:'Kuma Tanktop — Set Shorts', cat:'tanktop', catLabel:'Tanktop',
+    price:78000, img:'images/kuma-tanktop-pink.jpg',
+    desc:'Setelan tanktop dan celana pendek katun lembut, pas untuk di rumah maupun santai keluar sebentar.',
+    sizes:['S','M','L'],
+    colors:[{hex:'#EAC9CE',name:'Pink'},{hex:'#B7B7B7',name:'Abu-abu'}],
+  },
+];
+
+const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
+
+/* ===================== STATE ===================== */
+let activeCat = 'all';
+let activeSize = 'all';
+let cart = [];      // {id, qty, size}
+let wishlist = new Set();
+
+/* ===================== RENDER GRID ===================== */
+const grid = document.getElementById('productGrid');
+const resultCount = document.getElementById('resultCount');
+
+function renderGrid(){
+  const filtered = PRODUCTS.filter(p=>{
+    const catOk = activeCat === 'all' || p.cat === activeCat;
+    const sizeOk = activeSize === 'all' || p.sizes.includes(activeSize);
+    return catOk && sizeOk;
+  });
+
+  resultCount.textContent = `Menampilkan ${filtered.length} produk`;
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="card" data-id="${p.id}">
+      <div class="card-img">
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+        <button class="card-wish ${wishlist.has(p.id)?'active':''}" data-wish="${p.id}" aria-label="Simpan ke wishlist">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0112 5.5 5.5 5.5 0 0121.5 12c-2.5 4.4-9.5 9-9.5 9z"/></svg>
+        </button>
+        <img src="${p.img}" alt="Foto produk ${p.name} Dotelle" loading="lazy">
+        <div class="card-sizes">
+          ${p.sizes.map(s=>`<button class="mini-size" data-quickadd="${p.id}" data-size="${s}">${s}</button>`).join('')}
+        </div>
+      </div>
+      <div class="card-cat">${p.catLabel}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-price">${rupiah(p.price)}</div>
+      <div class="card-colors">
+        ${p.colors.map(c=>`<span class="color-dot" style="background:${c.hex}" title="${c.name}"></span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // bind click on card image (quick view), wish, quick add
+  grid.querySelectorAll('.card').forEach(card=>{
+    const id = card.dataset.id;
+    card.querySelector('.card-img img').addEventListener('click', ()=>openModal(id));
+    card.querySelector('.card-name').addEventListener('click', ()=>openModal(id));
+  });
+  grid.querySelectorAll('[data-wish]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const id = btn.dataset.wish;
+      if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove('active'); }
+      else { wishlist.add(id); btn.classList.add('active'); showToast('Disimpan ke wishlist'); }
+    });
+  });
+  grid.querySelectorAll('[data-quickadd]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      addToCart(btn.dataset.quickadd, btn.dataset.size);
+    });
+  });
+}
+
+/* ===================== FILTERS ===================== */
+document.getElementById('catFilters').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.cat-pill');
+  if(!btn) return;
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  renderGrid();
+});
+document.getElementById('sizeFilters').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.size-pill');
+  if(!btn) return;
+  document.querySelectorAll('.size-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeSize = btn.dataset.size;
+  renderGrid();
+});
+
+/* ===================== CART ===================== */
+const drawer = document.getElementById('cartDrawer');
+const drawerOverlay = document.getElementById('drawerOverlay');
+const drawerItems = document.getElementById('drawerItems');
+const cartCount = document.getElementById('cartCount');
+const subtotalAmount = document.getElementById('subtotalAmount');
+
+function addToCart(id, size){
+  const existing = cart.find(c=>c.id===id && c.size===size);
+  if(existing){ existing.qty += 1; }
+  else { cart.push({id, size, qty:1}); }
+  renderCart();
+  showToast('Ditambahkan ke keranjang');
+}
+
+function renderCart(){
+  const totalQty = cart.reduce((s,c)=>s+c.qty,0);
+  cartCount.textContent = totalQty;
+
+  if(cart.length === 0){
+    drawerItems.innerHTML = `
+      <div class="drawer-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <p>Keranjang kamu masih kosong.<br>Yuk mulai padukan outfit Dotelle.</p>
+      </div>`;
+    subtotalAmount.textContent = rupiah(0);
+    return;
+  }
+
+  let subtotal = 0;
+  drawerItems.innerHTML = cart.map((c,idx)=>{
+    const p = PRODUCTS.find(prod=>prod.id===c.id);
+    subtotal += p.price * c.qty;
+    return `
+      <div class="drawer-item">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="drawer-item-info">
+          <div class="drawer-item-name">${p.name}</div>
+          <div class="drawer-item-meta">Ukuran ${c.size} · ${rupiah(p.price)}</div>
+          <div class="drawer-item-row">
+            <div class="qty-control">
+              <button data-dec="${idx}" aria-label="Kurangi jumlah">−</button>
+              <span>${c.qty}</span>
+              <button data-inc="${idx}" aria-label="Tambah jumlah">+</button>
+            </div>
+            <button class="remove-btn" data-remove="${idx}">Hapus</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  subtotalAmount.textContent = rupiah(subtotal);
+
+  drawerItems.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click', ()=>{cart[b.dataset.inc].qty++; renderCart();}));
+  drawerItems.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click', ()=>{
+    const i = b.dataset.dec;
+    cart[i].qty--;
+    if(cart[i].qty<=0) cart.splice(i,1);
+    renderCart();
+  }));
+  drawerItems.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click', ()=>{
+    cart.splice(b.dataset.remove,1); renderCart();
+  }));
+}
+
+function openDrawer(){ drawer.classList.add('open'); drawerOverlay.classList.add('open'); }
+function closeDrawer(){ drawer.classList.remove('open'); drawerOverlay.classList.remove('open'); }
+
+document.getElementById('cartBtn').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+drawerOverlay.addEventListener('click', closeDrawer);
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(cart.length===0){ showToast('Keranjang masih kosong'); return; }
+  showToast('Menuju proses checkout...');
+});
+
+/* ===================== QUICK VIEW MODAL ===================== */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalContent = document.getElementById('modalContent');
+
+function openModal(id){
+  const p = PRODUCTS.find(prod=>prod.id===id);
+  let selectedSize = p.sizes[0];
+  let selectedColor = 0;
+
+  modalContent.innerHTML = `
+    <div class="modal-img"><img src="${p.img}" alt="Foto produk ${p.name}"></div>
+    <div class="modal-body">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Tutup">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-cat">${p.catLabel}</div>
+      <h3>${p.name}</h3>
+      <div class="modal-price">${rupiah(p.price)}</div>
+      <p class="modal-desc">${p.desc}</p>
+
+      <div class="modal-section-label">Warna</div>
+      <div class="modal-colors" id="modalColors">
+        ${p.colors.map((c,i)=>`<span class="modal-color-dot ${i===0?'active':''}" style="background:${c.hex}" data-color="${i}" title="${c.name}"></span>`).join('')}
+      </div>
+
+      <div class="modal-section-label">Ukuran</div>
+      <div class="modal-sizes" id="modalSizes">
+        ${p.sizes.map((s,i)=>`<button class="size-pill ${i===0?'active':''}" data-modalsize="${s}">${s}</button>`).join('')}
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="modalAddBtn">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  `;
+
+  modalContent.querySelectorAll('[data-modalsize]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      modalContent.querySelectorAll('[data-modalsize]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedSize = btn.dataset.modalsize;
+    });
+  });
+  modalContent.querySelectorAll('[data-color]').forEach(dot=>{
+    dot.addEventListener('click', ()=>{
+      modalContent.querySelectorAll('[data-color]').forEach(d=>d.classList.remove('active'));
+      dot.classList.add('active');
+      selectedColor = dot.dataset.color;
+    });
+  });
+  document.getElementById('modalAddBtn').addEventListener('click', ()=>{
+    addToCart(p.id, selectedSize);
+    closeModal();
+  });
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+
+  modalOverlay.classList.add('open');
+}
+function closeModal(){ modalOverlay.classList.remove('open'); }
+modalOverlay.addEventListener('click', (e)=>{ if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); closeDrawer(); }});
+
+/* ===================== TOAST ===================== */
+let toastTimer;
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+/* ===================== NEWSLETTER ===================== */
+document.getElementById('newsletterForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  showToast('Terima kasih sudah subscribe!');
+  e.target.reset();
+});
+
+/* ===================== INIT ===================== */
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
